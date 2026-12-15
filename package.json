@@ -17,7 +17,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "lint": "biome check ."
+    "lint": "biome check .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -28,9 +29,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "typescript": "7.0.2"
+    "jsdom": "31.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }

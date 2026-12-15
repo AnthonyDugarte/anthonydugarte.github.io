@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import CalendlyPopup from '@/components/calendly-popup'
+import Booking from '@/components/booking'
 import { profile } from '@/profile'
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function Home() {
       </div>
 
       <div className="mx-auto">
-        <CalendlyPopup bookingAddress={profile.bookingAddress} />
+        <Booking bookingAddress={profile.bookingAddress} />
       </div>
     </main>
   )
