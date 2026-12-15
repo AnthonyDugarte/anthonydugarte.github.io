@@ -1,3 +1,6 @@
+import { faGithub, faLinkedinIn } from '@fortawesome/free-brands-svg-icons'
+import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
+
 const email = 'hello@anthonydugarte.dev'
 
 export const profile = {
@@ -10,17 +13,17 @@ export const profile = {
     {
       label: 'mail',
       href: `mailto:${email}`,
-      icon: '/icons/email.svg',
+      icon: faEnvelope,
     },
     {
       label: 'linkedin',
       href: 'https://www.linkedin.com/in/anthonydugarte',
-      icon: '/icons/linkedin.svg',
+      icon: faLinkedinIn,
     },
     {
       label: 'github',
       href: 'https://github.com/AnthonyDugarte',
-      icon: '/icons/github.svg',
+      icon: faGithub,
     },
   ],
   bookingAddress: 'https://calendly.com/anthonydugarte',

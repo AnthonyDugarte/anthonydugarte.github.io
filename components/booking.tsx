@@ -1,7 +1,8 @@
 'use client'
 
-import Image from 'next/image'
+import { faCalendarDays } from '@fortawesome/free-regular-svg-icons'
 import Script from 'next/script'
+import Icon from './icon'
 import './booking.css'
 
 declare global {
@@ -41,13 +42,7 @@ export default function Booking({
         }}
         className="flex flex-row items-center cursor-pointer transition-transform ease-in-out duration-300 hover:scale-110"
       >
-        <Image
-          src="/icons/calendar.svg"
-          className="w-8 h-8"
-          alt=""
-          width={32}
-          height={32}
-        />
+        <Icon icon={faCalendarDays} className="w-8 h-8" />
         &nbsp;
         <span className="font-mono text-lg font-semibold">Let&apos;s talk</span>
       </a>
