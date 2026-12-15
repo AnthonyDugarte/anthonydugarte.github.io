@@ -1,2 +1,2 @@
-@import '~tailwindcss/tailwind.css';
 @import url('https://assets.calendly.com/assets/external/widget.css');
+@import 'tailwindcss';

@@ -1,8 +1,8 @@
-import SEO from '@/components/seo'
-import Link from 'next/link'
-import { PropsWithChildren } from 'react'
-import '@/assets/css/index.css'
 import Image from 'next/image'
+import Link from 'next/link'
+import type { PropsWithChildren } from 'react'
+import SEO from '@/components/seo'
+import '@/assets/css/index.css'
 
 const contacts = [
   {
@@ -52,16 +52,16 @@ const contacts = [
   // },
 ]
 
-export default function RootLayout({ children }: PropsWithChildren<{}>) {
+export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en" className="min-h-full flex flex-col">
       <body className="flex-1 flex flex-col">
         <SEO />
 
-        <div className="flex-1 flex flex-col from-gray-50 via-blue-50 to-amber-50 bg-gradient-to-br">
+        <div className="flex-1 flex flex-col from-gray-50 via-blue-50 to-amber-50 bg-linear-to-br">
           <main className="flex-1 flex flex-col">{children}</main>
 
-          <footer className="shadow-inner bg-gray-50 pt-3 pb-4 flex flex-row justify-between px-8 sticky bottom-0">
+          <footer className="inset-shadow-sm bg-gray-50 pt-3 pb-4 flex flex-row justify-between px-8 sticky bottom-0">
             <div className="hidden md:block">
               <span>{new Date().getFullYear()}</span>
             </div>
