@@ -1,15 +1,27 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { PropsWithChildren } from 'react'
-import SEO from '@/components/seo'
+import Analytics from '@/components/analytics'
 import { profile } from '@/profile'
 import '@/assets/css/index.css'
+
+export const metadata: Metadata = {
+  title: profile.name,
+  description: profile.tagline,
+  openGraph: {
+    images: profile.avatar,
+  },
+  twitter: {
+    card: 'summary',
+  },
+}
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="en" className="min-h-full flex flex-col">
       <body className="flex-1 flex flex-col">
-        <SEO />
+        <Analytics />
 
         <div className="flex-1 flex flex-col from-gray-50 via-blue-50 to-amber-50 bg-linear-to-br">
           <main className="flex-1 flex flex-col">{children}</main>

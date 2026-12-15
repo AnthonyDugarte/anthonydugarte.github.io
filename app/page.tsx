@@ -1,22 +1,7 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Booking from '@/components/booking'
 import { profile } from '@/profile'
-
-export const metadata: Metadata = {
-  title: profile.name,
-  description: profile.tagline,
-  openGraph: {
-    title: profile.name,
-    description: profile.tagline,
-  },
-  twitter: {
-    title: profile.name,
-    card: 'summary_large_image',
-    description: profile.tagline,
-  },
-}
 
 export default function Home() {
   return (

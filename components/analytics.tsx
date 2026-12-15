@@ -1,6 +1,6 @@
 import Script from 'next/script'
 
-export default function SEO() {
+export default function Analytics() {
   return (
     <Script id="g-tag_manager">
       {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
