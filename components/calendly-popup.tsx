@@ -3,7 +3,11 @@
 import Image from 'next/image'
 import Script from 'next/script'
 
-export default function CalendlyPopup() {
+export default function CalendlyPopup({
+  bookingAddress,
+}: {
+  bookingAddress: string
+}) {
   return (
     <>
       <Script
@@ -14,7 +18,7 @@ export default function CalendlyPopup() {
       <button
         onClick={() =>
           Calendly.initPopupWidget({
-            url: 'https://calendly.com/anthonydugarte?hide_landing_page_details=1',
+            url: `${bookingAddress}?hide_landing_page_details=1`,
           })
         }
         className="flex flex-row items-center cursor-pointer transition-transform ease-in-out duration-300 hover:scale-110"
