@@ -1,7 +1,7 @@
-import CalendlyPopup from '@/components/calendly-popup'
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import CalendlyPopup from '@/components/calendly-popup'
 
 export const metadata: Metadata = {
   title: 'Anthony Dugarte',
