@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import type { PropsWithChildren } from 'react'
 import Analytics from '@/components/analytics'
+import Icon from '@/components/icon'
 import { profile } from '@/profile'
 import '@/assets/css/index.css'
 
@@ -33,13 +33,16 @@ export default function RootLayout({ children }: PropsWithChildren) {
 
             <div className="mx-auto md:mx-0 flex space-x-8">
               {profile.contactLinks.map(({ label, href, icon }) => (
-                <Link href={href} key={href} target="_blank" rel="noreferrer">
-                  <Image
-                    src={icon}
+                <Link
+                  href={href}
+                  key={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                >
+                  <Icon
+                    icon={icon}
                     className="w-6 h-6 transition-transform ease-out duration-300 hover:scale-110"
-                    width={24}
-                    height={24}
-                    alt={label}
                   />
                 </Link>
               ))}
