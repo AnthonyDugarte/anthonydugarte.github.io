@@ -5,6 +5,7 @@ import Booking from './booking'
 afterEach(() => {
   cleanup()
   delete window.Calendly
+  delete window.dataLayer
 })
 
 // Stands in for Calendly's script having arrived.
@@ -13,6 +14,28 @@ function calendlyScriptPresent() {
   window.Calendly = { initPopupWidget }
 
   return initPopupWidget
+}
+
+// Stands in for the Tag Manager snippet having run. The returned function
+// lists the commands Google's script would act on: it reads a command only
+// when it was pushed as an `arguments` object, and ignores an array.
+function dataLayerPresent() {
+  const dataLayer: unknown[] = []
+  window.dataLayer = dataLayer
+
+  return () =>
+    dataLayer
+      .filter(
+        (entry) =>
+          Object.prototype.toString.call(entry) === '[object Arguments]',
+      )
+      .map((entry) => Array.from(entry as ArrayLike<unknown>))
+}
+
+// The command that makes Google's script send an event to Analytics, with no
+// parameters of its own.
+function analyticsEvent(name: string) {
+  return ['event', name, { send_to: 'G-GMDSNYHR5E' }]
 }
 
 function renderBooking() {
@@ -47,6 +70,23 @@ function click(link: HTMLElement, init?: MouseEventInit) {
   if (errors.length > 0) throw errors[0]
 
   return { intercepted }
+}
+
+// Delivers a message to the page the way the browser does when another window
+// posts one. Anything a listener throws fails the test.
+function receiveMessage(origin: string, data: unknown) {
+  const errors: unknown[] = []
+
+  const onError = (event: ErrorEvent) => {
+    errors.push(event.error)
+    event.preventDefault()
+  }
+
+  window.addEventListener('error', onError)
+  window.dispatchEvent(new MessageEvent('message', { origin, data }))
+  window.removeEventListener('error', onError)
+
+  if (errors.length > 0) throw errors[0]
 }
 
 test('"Let\'s talk" links to the booking address it was given, in a new tab', () => {
@@ -88,3 +128,88 @@ test.for(['metaKey', 'ctrlKey', 'shiftKey', 'altKey'] as const)(
     expect(outcome.intercepted).toBe(false)
   },
 )
+
+test('a click that opens the popup records booking_opened once', () => {
+  const commands = dataLayerPresent()
+  calendlyScriptPresent()
+  const link = renderBooking()
+
+  click(link)
+
+  expect(commands()).toEqual([analyticsEvent('booking_opened')])
+})
+
+test("a click that follows the link records booking_opened once when Calendly's script is absent", () => {
+  const commands = dataLayerPresent()
+  const link = renderBooking()
+
+  const outcome = click(link)
+
+  expect(commands()).toEqual([analyticsEvent('booking_opened')])
+  expect(outcome.intercepted).toBe(false)
+})
+
+test('a message that a meeting was scheduled, from the origin of the booking address, records booking_scheduled once', () => {
+  const commands = dataLayerPresent()
+  renderBooking()
+
+  receiveMessage('https://calendly.com', {
+    event: 'calendly.event_scheduled',
+    payload: {
+      event: { uri: 'https://api.calendly.com/scheduled_events/abc' },
+      invitee: {
+        uri: 'https://api.calendly.com/scheduled_events/abc/invitees/def',
+      },
+    },
+  })
+
+  expect(commands()).toEqual([analyticsEvent('booking_scheduled')])
+})
+
+test('the same message from another origin records nothing', () => {
+  const commands = dataLayerPresent()
+  renderBooking()
+
+  receiveMessage('https://calendly.com.example', {
+    event: 'calendly.event_scheduled',
+    payload: {},
+  })
+
+  expect(commands()).toEqual([])
+})
+
+test('another Calendly message from the origin of the booking address records nothing', () => {
+  const commands = dataLayerPresent()
+  renderBooking()
+
+  receiveMessage('https://calendly.com', {
+    event: 'calendly.profile_page_viewed',
+    payload: {},
+  })
+
+  expect(commands()).toEqual([])
+})
+
+test('a click and a scheduled message throw nothing when the page has no dataLayer', () => {
+  calendlyScriptPresent()
+  const link = renderBooking()
+
+  click(link)
+  receiveMessage('https://calendly.com', {
+    event: 'calendly.event_scheduled',
+    payload: {},
+  })
+})
+
+test('a scheduled message records nothing once the booking module has left the page', () => {
+  const commands = dataLayerPresent()
+  renderBooking()
+  cleanup()
+
+  receiveMessage('https://calendly.com', {
+    event: 'calendly.event_scheduled',
+    payload: {},
+  })
+
+  expect(commands()).toEqual([])
+})

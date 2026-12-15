@@ -2,6 +2,8 @@
 
 import { faCalendarDays } from '@fortawesome/free-regular-svg-icons'
 import Script from 'next/script'
+import { useEffect } from 'react'
+import { recordEvent } from './analytics'
 import Icon from './icon'
 import './booking.css'
 
@@ -18,6 +20,21 @@ export default function Booking({
 }: {
   bookingAddress: string
 }) {
+  useEffect(() => {
+    const bookingOrigin = new URL(bookingAddress).origin
+
+    const onMessage = (message: MessageEvent) => {
+      if (message.origin !== bookingOrigin) return
+      if (message.data?.event !== 'calendly.event_scheduled') return
+
+      recordEvent('booking_scheduled')
+    }
+
+    window.addEventListener('message', onMessage)
+
+    return () => window.removeEventListener('message', onMessage)
+  }, [bookingAddress])
+
   return (
     <>
       <Script
@@ -30,6 +47,8 @@ export default function Booking({
         target="_blank"
         rel="noreferrer"
         onClick={(event) => {
+          recordEvent('booking_opened')
+
           const isModifiedClick =
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
 
