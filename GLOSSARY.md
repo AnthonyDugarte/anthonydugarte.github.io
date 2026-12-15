@@ -17,5 +17,5 @@ A visitor scheduling a call with the owner; the "Let's talk" action.
 _Avoid_: Calendly popup, calendar, scheduling
 
 **Analytics**:
-The measurement of visits to the site.
+The measurement of visits to the site and of what visitors do on it, such as starting or completing a booking.
 _Avoid_: SEO, tracking

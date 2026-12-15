@@ -1,5 +1,26 @@
 import Script from 'next/script'
 
+declare global {
+  interface Window {
+    dataLayer?: unknown[]
+  }
+}
+
+const measurementId = 'G-GMDSNYHR5E'
+
+// Queues a command for Google's script, which reads a command only when it is
+// an `arguments` object and ignores an array.
+function gtag(..._command: unknown[]) {
+  // biome-ignore lint/complexity/noArguments: Google's script ignores a command pushed as an array
+  window.dataLayer?.push(arguments)
+}
+
+// The Tag Manager container has no tag for custom events, so an event reaches
+// Analytics only when it is addressed to the measurement ID.
+export function recordEvent(name: string) {
+  gtag('event', name, { send_to: measurementId })
+}
+
 export default function Analytics() {
   return (
     <Script id="g-tag_manager">
