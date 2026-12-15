@@ -149,7 +149,7 @@ test("a click that follows the link records booking_opened once when Calendly's 
   expect(outcome.intercepted).toBe(false)
 })
 
-test('a message that a meeting was scheduled, from the origin of the booking address, records booking_scheduled once', () => {
+test("Calendly's event_scheduled message from the origin of the booking address records booking_scheduled once", () => {
   const commands = dataLayerPresent()
   renderBooking()
 
@@ -190,7 +190,7 @@ test('another Calendly message from the origin of the booking address records no
   expect(commands()).toEqual([])
 })
 
-test('a click and a scheduled message throw nothing when the page has no dataLayer', () => {
+test('a click and an event_scheduled message throw nothing when the page has no dataLayer', () => {
   calendlyScriptPresent()
   const link = renderBooking()
 
@@ -201,7 +201,7 @@ test('a click and a scheduled message throw nothing when the page has no dataLay
   })
 })
 
-test('a scheduled message records nothing once the booking module has left the page', () => {
+test('an event_scheduled message records nothing once the booking module has left the page', () => {
   const commands = dataLayerPresent()
   renderBooking()
   cleanup()
